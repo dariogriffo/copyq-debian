@@ -1,0 +1,2 @@
+# long lines in generated translation files
+very-long-line-length-in-source-file * [translations/*.ts:*]

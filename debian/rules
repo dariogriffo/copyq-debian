@@ -1,0 +1,44 @@
+#!/usr/bin/make -f
+# Same split and build as Debian's copyq (copyq, copyq-plugins, copyq-doc),
+# compiled in debian:trixie so one build serves trixie and every newer suite.
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@
+
+override_dh_auto_configure-indep:
+	#pass
+
+# With KF6GuiAddons found, CopyQ uses its Wayland clipboard and skips the
+# built-in one that needs Qt's private headers: the binary then uses only
+# Qt's public ABI and runs against any newer Qt 6.
+override_dh_auto_configure-arch:
+	@case "$(DEB_HOST_ARCH)" in \
+		amd64|arm64) ;; \
+		*) echo "Unsupported architecture: $(DEB_HOST_ARCH)"; exit 1 ;; \
+	esac
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release
+
+override_dh_auto_clean-indep:
+	dh_auto_clean
+	rm -rf _build/
+
+override_dh_auto_build-indep:
+	python3 -m sphinx docs _build/html
+
+override_dh_auto_install-indep:
+	#pass
+
+override_dh_auto_test:
+	#pass
+
+override_dh_installchangelogs:
+	dh_installchangelogs -k CHANGES.md
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+# With dbgsym off, dh_dwz would put its multifile in copyq-plugins
+override_dh_dwz:

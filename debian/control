@@ -1,0 +1,103 @@
+Source: copyq
+Section: utils
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Build-Depends:
+ cmake,
+ debhelper-compat (= 13),
+ extra-cmake-modules,
+Build-Depends-Arch:
+ libkf6guiaddons-dev,
+ libkf6notifications-dev,
+ libkf6statusnotifieritem-dev,
+ libminiaudio-dev,
+ libqca-qt6-dev,
+ libqca-qt6-plugins,
+ libwayland-dev,
+ libxfixes-dev,
+ libxtst-dev,
+ qt6-base-dev,
+ qt6-base-dev-tools,
+ qt6-declarative-dev,
+ qtkeychain-qt6-dev,
+ qt6-svg-dev,
+ qt6-tools-dev,
+ qt6-tools-dev-tools,
+ qt6-wayland,
+ qt6-wayland-dev,
+Build-Depends-Indep:
+ dh-sequence-sphinxdoc,
+ python3-sphinx,
+ python3-sphinx-rtd-theme,
+ python3:any,
+Standards-Version: 4.7.0
+Homepage: https://hluk.github.io/CopyQ/
+Rules-Requires-Root: no
+
+Package: copyq
+Architecture: amd64 arm64
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+ procps,
+Recommends:
+ copyq-plugins (= ${binary:Version}),
+Suggests:
+ copyq-doc,
+Description: Advanced clipboard manager with editing and scripting features
+ CopyQ monitors the system clipboard and saves its content in customizable
+ tabs. Saved items can be copied and pasted directly into any application.
+ .
+ Items can be edited with the internal editor or your preferred text editor,
+ moved to other tabs, dragged and dropped into applications, marked with tags
+ or notes, passed to or changed by custom commands, or removed.
+ .
+ Features:
+  * Store text, HTML, images or any other custom formats
+  * Quickly browse and filter items in clipboard history
+  * Sort, create, edit, remove, copy/paste, drag'n'drop items in tabs
+  * System-wide shortcuts with customizable commands
+  * Advanced command-line interface and scripting
+  * Ignore clipboard copied from some windows or containing some text
+  * Vim-like editor and shortcuts
+ .
+ On Wayland, clipboard monitoring needs the data-control protocol (KDE
+ Plasma, Sway, Hyprland and other wlroots compositors). On GNOME it uses the
+ bundled GNOME Shell extension, which has to be enabled once.
+ .
+ Built from upstream's release by deb.griffo.io; updates come through apt.
+
+Package: copyq-plugins
+Architecture: amd64 arm64
+Depends:
+ copyq (= ${binary:Version}),
+ ${misc:Depends},
+ ${shlibs:Depends},
+Description: Plugins for CopyQ
+ CopyQ monitors the system clipboard and saves its content in customizable
+ tabs. Saved items can be copied and pasted directly into any application.
+ .
+ This package contains plugins that add item types and features to CopyQ:
+  * Text with Highlighting
+  * Images
+  * Notes
+  * Encryption
+  * FakeVim Editor
+  * Synchronize Items to Disk
+  * Item Tags
+  * Pinned Items
+
+Package: copyq-doc
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${sphinxdoc:Depends},
+Built-Using:
+ ${sphinxdoc:Built-Using},
+Section: doc
+Multi-Arch: foreign
+Description: Documentation and examples for CopyQ - HTML format
+ CopyQ monitors the system clipboard and saves its content in customizable
+ tabs. Saved items can be copied and pasted directly into any application.
+ .
+ This contains the documentation in HTML format.
