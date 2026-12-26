@@ -40,7 +40,9 @@ come through apt.
 On Wayland, clipboard monitoring uses the data-control protocol (KDE Plasma,
 Sway, Hyprland and other wlroots compositors). GNOME doesn't offer it: enable
 the bundled "CopyQ Clipboard Monitor" GNOME Shell extension (installed by the
-package) and log in again. See upstream's
+package) and log in again. The extension in CopyQ 17.0.0 declares GNOME Shell
+45 to 50, so GNOME 51 (Debian Forky and Sid, Ubuntu 26.10) refuses it until
+upstream adds 51. See upstream's
 [known issues](https://copyq.readthedocs.io/en/latest/known-issues.html).
 
 Currently supported distros are:
